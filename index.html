@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gautam Thakur | Aerospace Engineering Portfolio</title>
+<meta name="description" content="Gautam Thakur, B.Tech Aerospace Engineering student at Lovely Professional University. Propulsion, nozzle analysis, rocket design and space mission simulation.">
+<meta name="theme-color" content="#f6f8fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb; --bg-2:#eaeff5; --card:#ffffff;
+  --ink:#0b1b33; --ink-2:#44546b; --ink-3:#7385a0;
+  --line:#d5dde8; --cobalt:#0f4fd6; --cobalt-d:#0a3aa3; --cobalt-l:#e6eeff;
+  --steel:#8fa3bf;
+  --grid:rgba(15,79,214,.07);
+  --radius:10px;
+  --maxw:1160px;
+  --shadow:0 1px 2px rgba(11,27,51,.05),0 8px 24px -12px rgba(11,27,51,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+
+/* blueprint grid */
+.grid-bg{background-image:
+  linear-gradient(var(--grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+  linear-gradient(rgba(15,79,214,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(15,79,214,.04) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(246,248,251,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 4px 20px -12px rgba(11,27,51,.2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.brand i{width:28px;height:28px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 .78rem "JetBrains Mono",monospace;font-style:normal}
+.links{display:flex;gap:4px;align-items:center}
+.links a{font-size:.88rem;font-weight:500;color:var(--ink-2);padding:8px 12px;border-radius:6px;transition:.15s}
+.links a:hover{color:var(--ink);background:var(--bg-2)}
+.links a.active{color:var(--cobalt)}
+.links .cta{background:var(--cobalt);color:#fff;margin-left:8px}
+.links .cta:hover{background:var(--cobalt-d);color:#fff}
+.burger{display:none;width:42px;height:42px;border-radius:8px;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);transition:.2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:8px;font-weight:600;font-size:.95rem;transition:.18s;border:1px solid transparent}
+.btn.primary{background:var(--cobalt);color:#fff;box-shadow:0 8px 20px -10px rgba(15,79,214,.7)}
+.btn.primary:hover{background:var(--cobalt-d);transform:translateY(-1px)}
+.btn.ghost{border-color:var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;padding:130px 0 80px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--bg))}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;position:relative;z-index:1}
+.tag-line{display:inline-flex;align-items:center;gap:10px;font:500 .76rem "JetBrains Mono",monospace;color:var(--cobalt);text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border:1px solid #bdd0fa;background:var(--cobalt-l);border-radius:999px}
+.tag-line b{width:7px;height:7px;border-radius:50%;background:var(--cobalt);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:22px 0 14px;font-weight:700}
+.hero h1 span{color:var(--cobalt)}
+.role{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink-2);font-weight:500;margin-bottom:20px}
+.lead{color:var(--ink-2);max-width:56ch;font-size:1.05rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 38px}
+.stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.7);overflow:hidden;width:fit-content;max-width:100%}
+.stat{padding:14px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font:600 1.35rem "Space Grotesk",sans-serif}
+.stat small{font:500 .68rem "JetBrains Mono",monospace;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em}
+.portrait{position:relative;max-width:360px;margin-left:auto;width:100%}
+.portrait .frame{position:relative;border-radius:6px;overflow:hidden;background:#fff;aspect-ratio:4/5;box-shadow:var(--shadow);border:1px solid var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.portrait::before,.portrait::after{content:"";position:absolute;width:46px;height:46px;border:2px solid var(--cobalt);z-index:2}
+.portrait::before{top:-12px;left:-12px;border-right:0;border-bottom:0}
+.portrait::after{bottom:-12px;right:-12px;border-left:0;border-top:0}
+.coords{position:absolute;left:0;right:0;bottom:-34px;display:flex;justify-content:space-between;font:400 .68rem "JetBrains Mono",monospace;color:var(--ink-3);letter-spacing:.08em}
+
+/* sections */
+section{padding:92px 0;position:relative}
+.sec-head{margin-bottom:46px;max-width:720px}
+.eyebrow{font:500 .76rem "JetBrains Mono",monospace;color:var(--cobalt);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.eyebrow::after{content:"";height:1px;width:56px;background:var(--cobalt);opacity:.5}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:700}
+.sec-head p{color:var(--ink-2);margin-top:12px}
+.alt{background:var(--bg-2)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.about-text p{color:var(--ink-2);margin-bottom:16px;font-size:1.04rem}
+.about-text p:last-child{margin:0}
+.about-text{padding:34px}
+.edu{padding:30px;position:relative}
+.edu .k{font:500 .7rem "JetBrains Mono",monospace;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
+.edu h3{font-size:1.25rem;margin:8px 0 4px}
+.edu .uni{color:var(--ink-2);font-size:.95rem}
+.cgpa{margin-top:22px;display:flex;align-items:baseline;gap:8px;padding-top:20px;border-top:1px dashed var(--line)}
+.cgpa b{font:700 2.6rem "Space Grotesk",sans-serif;color:var(--cobalt)}
+.cgpa span{color:var(--ink-3);font-size:.85rem}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+
+/* chips */
+.chip{font:500 .74rem "JetBrains Mono",monospace;padding:5px 10px;border-radius:5px;background:var(--cobalt-l);color:var(--cobalt-d);border:1px solid #cddcfb}
+.chip.steel{background:#f0f3f8;color:var(--ink-2);border-color:var(--line)}
+
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cobalt),var(--line))}
+.tl-item{position:relative;padding:30px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:36px;width:16px;height:16px;border-radius:50%;background:var(--bg-2);border:3px solid var(--cobalt)}
+.tl-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.tl-item h3{font-size:1.3rem}
+.date{font:500 .78rem "JetBrains Mono",monospace;color:var(--cobalt);background:var(--cobalt-l);padding:4px 10px;border-radius:5px;height:fit-content}
+.org{color:var(--ink-2);font-weight:500;margin-bottom:6px}
+.sub{font-size:.86rem;color:var(--ink-3);margin-bottom:16px}
+.tl-item ul{list-style:none;display:grid;gap:12px;margin:18px 0}
+.tl-item li,.modal li{position:relative;padding-left:22px;color:var(--ink-2)}
+.tl-item li::before,.modal li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:2px;background:var(--cobalt)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:500;color:var(--ink-2);transition:.15s}
+.filters button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.proj{display:flex;flex-direction:column;overflow:hidden;text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s;width:100%}
+.proj:hover{transform:translateY(-4px);border-color:#a9c0f3;box-shadow:0 18px 36px -18px rgba(15,79,214,.35)}
+.proj.hide{display:none}
+.thumb{aspect-ratio:16/10;background:#050b16;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj:hover .thumb img{transform:scale(1.05)}
+.thumb .ph{position:absolute;inset:0;width:100%;height:100%}
+.thumb .badge{position:absolute;top:12px;left:12px;font:500 .68rem "JetBrains Mono",monospace;background:rgba(255,255,255,.92);color:var(--ink);padding:4px 9px;border-radius:4px;letter-spacing:.06em}
+.thumb .open{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.2s}
+.proj:hover .open,.proj:focus-visible .open{opacity:1;transform:none}
+.proj-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj-body h3{font-size:1.18rem}
+.proj-body p{color:var(--ink-2);font-size:.93rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.more{font:500 .78rem "JetBrains Mono",monospace;color:var(--cobalt);letter-spacing:.06em}
+
+/* modal */
+dialog{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;padding:0}
+dialog::backdrop{background:rgba(8,16,32,.7);backdrop-filter:blur(4px)}
+.modal-shell{position:absolute;inset:0;display:grid;place-items:center;padding:20px;overflow:auto}
+.modal{background:var(--card);border-radius:14px;max-width:880px;width:100%;position:relative;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--line);display:grid;place-items:center;font-size:1.2rem;line-height:1}
+.x:hover{background:var(--ink);color:#fff}
+.modal-hero{background:#050b16;aspect-ratio:16/8;position:relative;overflow:hidden}
+.modal-hero img,.modal-hero svg{width:100%;height:100%;object-fit:contain}
+.modal-body{padding:30px}
+.modal-body h3{font-size:1.6rem;margin:6px 0 4px}
+.modal-body .date{display:inline-block}
+.modal ul{list-style:none;display:grid;gap:12px;margin:20px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.gallery figure{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f3f6fa;cursor:zoom-in}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.gallery figcaption{font:400 .7rem "JetBrains Mono",monospace;color:var(--ink-2);padding:8px 10px;border-top:1px solid var(--line)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill{padding:26px}
+.skill .ic{width:40px;height:40px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.skill .ic svg{width:20px;height:20px}
+.skill h3{font-size:1.05rem;margin-bottom:14px}
+.skill .tags{gap:8px}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.cert{overflow:hidden;text-align:left;transition:.2s}
+.cert:hover{transform:translateY(-3px);border-color:#a9c0f3}
+.cert .cimg{aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.cert img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cert .cb{padding:18px 20px}
+.cert h3{font-size:1rem;margin-bottom:4px}
+.cert p{font-size:.85rem;color:var(--ink-2)}
+.cert .d{font:500 .72rem "JetBrains Mono",monospace;color:var(--cobalt);margin-top:8px;display:block}
+#lightbox .modal{background:#050b16;max-width:1100px;padding:0}
+#lightbox img{width:100%;max-height:calc(100vh - 80px);object-fit:contain;background:#fff}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+.c-list{padding:32px;display:grid;gap:22px;align-content:start}
+.c-row{display:flex;gap:16px;align-items:center}
+.c-row .ic{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--cobalt);background:var(--cobalt-l);flex:none}
+.c-row svg{width:20px;height:20px}
+.c-row small{font:500 .68rem "JetBrains Mono",monospace;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;display:block}
+.c-row a{font-weight:500;word-break:break-all}
+.c-row a:hover{color:var(--cobalt)}
+form{padding:32px;display:grid;gap:16px}
+label{font:500 .72rem "JetBrains Mono",monospace;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;display:grid;gap:7px}
+input,textarea{font:400 1rem Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;text-transform:none;letter-spacing:0}
+input:focus,textarea:focus{outline:2px solid var(--cobalt);outline-offset:1px;background:#fff}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink-3);font:400 .78rem "JetBrains Mono",monospace}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+
+@media (max-width:900px){
+  .hero{padding:104px 0 60px}
+  .hero-in,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .portrait{margin:0 auto 40px;max-width:280px;order:-1}
+  section{padding:68px 0}
+  .burger{display:flex}
+  .links{position:fixed;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:14px 20px 22px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .25s;box-shadow:0 20px 30px -20px rgba(11,27,51,.3)}
+  .links.open{transform:none}
+  .links a{padding:13px 12px;font-size:1rem}
+  .links .cta{margin:8px 0 0;text-align:center}
+}
+@media (max-width:560px){
+  .projects,.certs{grid-template-columns:1fr}
+  .tl{padding-left:26px}
+  .tl-item{padding:22px}
+  .tl-item::before{left:-26px}
+  .stat{padding:12px 16px}
+  .about-text,.edu,.c-list,form{padding:22px}
+  .modal-body{padding:22px}
+  .modal-hero{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><i>GT</i>Gautam Thakur</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+      <!-- PUT YOUR RESUME AT: assets/resume.pdf -->
+      <a href="assets/resume.pdf" class="cta" download="Gautam_Thakur_Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero grid-bg">
+  <div class="wrap hero-in">
+    <div>
+      <span class="tag-line"><b></b>Open to internships &amp; research roles</span>
+      <h1>Gautam <span>Thakur</span></h1>
+      <p class="role">Aerospace Engineer | Propulsion &amp; Space Missions</p>
+      <p class="lead">B.Tech Aerospace Engineering student with a focus on rocket propulsion and mission analysis. From nozzle design and ANSYS simulation to launching rockets and modelling orbit transfers.</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="assets/resume.pdf" download="Gautam_Thakur_Resume.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download Resume
+        </a>
+        <a class="btn ghost" href="#projects">View Projects</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>8.73</b><small>CGPA</small></div>
+        <div class="stat"><b>3</b><small>Major Projects</small></div>
+        <div class="stat"><b>DRDL</b><small>Propulsion Intern</small></div>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="frame"><img src="assets/profile.jpg" alt="Portrait of Gautam Thakur" width="900" height="1171"></div>
+      <div class="coords"><span>GT / 2026</span><span>AEROSPACE ENG.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">01 / About</div><h2>Building toward propulsion and space missions</h2></div>
+    <div class="about-grid">
+      <div class="card about-text reveal">
+        <p>I'm an aerospace engineering student with a strong interest in <strong>propulsion</strong> and <strong>space missions</strong>. I like work where analysis meets hardware, from sizing a nozzle contour to flying a model rocket and watching the numbers show up in the flight data.</p>
+        <p>Here you'll find my projects in <strong>nozzle analysis</strong>, <strong>designing and launching rockets</strong>, and <strong>space mission simulation</strong>, along with a few computer-vision experiments on satellite-style imagery.</p>
+      </div>
+      <div class="card edu reveal">
+        <span class="k">Education</span>
+        <h3>B.Tech, Aerospace Engineering</h3>
+        <p class="uni">Lovely Professional University, Punjab</p>
+        <div class="cgpa"><b>8.73</b><span>CGPA</span></div>
+        <div class="interests">
+          <span class="chip">Rocket Propulsion</span>
+          <span class="chip">Nozzle Design</span>
+          <span class="chip">Orbital Mechanics</span>
+          <span class="chip">CFD &amp; FEA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt grid-bg">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">02 / Experience</div><h2>Internship</h2></div>
+    <div class="tl">
+      <article class="card tl-item reveal">
+        <div class="tl-top"><h3>Propulsion Intern (Academic Internship)</h3><span class="date">8 Jun – 15 Jul 2026</span></div>
+        <p class="org">DRDL, DRDO | Directorate of Solid Propulsion, Hyderabad</p>
+        <p class="sub">Project: Design and analysis of a nozzle for a solid rocket motor</p>
+        <ul>
+          <li>Researched and identified an optimized contour parameter, improving thrust efficiency by about 2% over the standard conical nozzle baseline.</li>
+          <li>Modeled baseline and optimized nozzle geometries in PTC Creo, then ran structural and transient thermal FEA in ANSYS.</li>
+          <li>Ran CFD simulations in ANSYS Fluent (k-ω model) comparing baseline and optimized contours, checking the designs for errors.</li>
+        </ul>
+        <div class="tags"><span class="chip">PTC Creo</span><span class="chip">ANSYS Mechanical</span><span class="chip">ANSYS Fluent</span><span class="chip">k-ω</span><span class="chip">Nozzle Design</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">03 / Projects</div><h2>Featured work</h2><p>Select a project for the full breakdown. Use the filters to narrow by area.</p></div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filter projects">
+      <button class="on" data-f="all">All</button>
+      <button data-f="propulsion">Propulsion</button>
+      <button data-f="simulation">Simulation</button>
+      <button data-f="mission">Mission Analysis</button>
+      <button data-f="avionics">Avionics</button>
+      <button data-f="vision">Computer Vision</button>
+    </div>
+    <div class="projects" id="projects-grid"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="alt grid-bg">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">04 / Skills</div><h2>Technical toolkit</h2></div>
+    <div class="skills">
+      <div class="card skill reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></div><h3>CAD &amp; Design</h3><div class="tags"><span class="chip">SolidWorks</span><span class="chip">PTC Creo</span></div></div>
+      <div class="card skill reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M3 18c3-6 6-6 9 0s6 6 9 0" opacity=".5"/></svg></div><h3>Analysis &amp; Simulation</h3><div class="tags"><span class="chip">ANSYS</span><span class="chip">STK</span><span class="chip">GMAT</span></div></div>
+      <div class="card skill reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Programming</h3><div class="tags"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">MATLAB</span></div></div>
+      <div class="card skill reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Applied in projects</h3><div class="tags"><span class="chip steel">Arduino</span><span class="chip steel">Three.js / WebGL</span><span class="chip steel">MiDaS</span><span class="chip steel">RANSAC</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">05 / Certifications</div><h2>Training &amp; certificates</h2><p>Click a certificate to view it full size.</p></div>
+    <div class="certs">
+      <button class="card cert reveal" data-img="assets/certs/stk-ss-technologies.jpg" data-alt="STK certificate from SS Technologies">
+        <div class="cimg"><img src="assets/certs/stk-ss-technologies.jpg" alt="STK certificate" loading="lazy"></div>
+        <div class="cb"><h3>STK Software Training</h3><p>SS Technologies, Bangalore. 5-month program.</p><span class="d">FROM MARCH 2026</span></div>
+      </button>
+      <button class="card cert reveal" data-img="assets/certs/matlab-onramp.jpg" data-alt="MATLAB Onramp certificate">
+        <div class="cimg"><img src="assets/certs/matlab-onramp.jpg" alt="MATLAB Onramp certificate" loading="lazy"></div>
+        <div class="cb"><h3>MATLAB Onramp</h3><p>MathWorks Training Services. 100% of the self-paced course completed.</p><span class="d">30 OCT 2025</span></div>
+      </button>
+      <button class="card cert reveal" data-img="assets/certs/kodacy-rocket-propulsion.jpg" data-alt="Rocket Propulsion and Spacecraft Dynamics certificate">
+        <div class="cimg"><img src="assets/certs/kodacy-rocket-propulsion.jpg" alt="Kodacy certificate" loading="lazy"></div>
+        <div class="cb"><h3>Rocket Propulsion &amp; Spacecraft Dynamics</h3><p>Kodacy, an official space tutor of ISRO.</p><span class="d">17 NOV 2024</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt grid-bg">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">06 / Contact</div><h2>Let's talk</h2><p>Open to internships, research projects and propulsion or mission-analysis roles. The quickest way to reach me is email or phone.</p></div>
+    <div class="contact-grid">
+      <div class="card c-list reveal">
+        <div class="c-row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><small>Email</small><a href="mailto:thakur.gautam1530@gmail.com">thakur.gautam1530@gmail.com</a></div></div>
+        <div class="c-row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><div><small>Phone</small><a href="tel:+918519915959">+91 85199 15959</a></div></div>
+        <!-- ADD LATER (copy a row above and change the link):
+             LinkedIn: https://www.linkedin.com/in/YOUR-HANDLE
+             GitHub:   https://github.com/YOUR-HANDLE -->
+        <a class="btn primary" href="assets/resume.pdf" download="Gautam_Thakur_Resume.pdf" style="justify-self:start">Download Resume</a>
+      </div>
+      <form class="card reveal" id="contact-form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Gautam Thakur</span><span>B.Tech Aerospace Engineering | LPU</span></div>
+</footer>
+
+<!-- project modal -->
+<dialog id="pm"><div class="modal-shell" id="pm-shell"><div class="modal" role="document">
+  <button class="x" id="pm-x" aria-label="Close">&times;</button>
+  <div class="modal-hero" id="pm-hero"></div>
+  <div class="modal-body" id="pm-body"></div>
+</div></div></dialog>
+
+<!-- lightbox -->
+<dialog id="lightbox"><div class="modal-shell" id="lb-shell"><div class="modal">
+  <button class="x" id="lb-x" aria-label="Close">&times;</button>
+  <img id="lb-img" alt="">
+</div></div></dialog>
+
+<script>
+/* ---------- SETTINGS ----------
+   The DRDL certificate states that internship project work is not to be published.
+   Set to false to hide the nozzle simulation images (the DRDL certificate says the
+   project work is not to be published). */
+const SHOW_DRDL_RENDERS = true;
+
+const P = '#0f4fd6';
+const placeholder = (label, kind) => {
+  const art = {
+    nozzle: `<path d="M60 70 H150 C200 70 215 105 240 105 C270 105 330 62 440 52 V148 C330 138 270 95 240 95 C215 95 200 130 150 130 H60 Z" fill="none" stroke="${P}" stroke-width="2"/><path d="M150 70 V130 M240 95 V105" stroke="${P}" stroke-width="1" stroke-dasharray="4 4"/><path d="M60 100 H460" stroke="#6f8fd8" stroke-width="1" stroke-dasharray="10 4 2 4"/>`,
+    rocket: `<path d="M250 20 C275 45 280 80 280 120 V165 H220 V120 C220 80 225 45 250 20Z" fill="none" stroke="${P}" stroke-width="2"/><path d="M220 140 L195 175 H220 M280 140 L305 175 H280" fill="none" stroke="${P}" stroke-width="2"/><circle cx="250" cy="85" r="10" fill="none" stroke="${P}" stroke-width="2"/><path d="M250 5 V195" stroke="#6f8fd8" stroke-width="1" stroke-dasharray="10 4 2 4"/>`,
+    vision: `<path d="M60 160 L130 100 L180 130 L250 60 L320 110 L380 80 L440 150" fill="none" stroke="${P}" stroke-width="2"/><path d="M60 175 H440" stroke="#6f8fd8"/><g fill="none" stroke="#6f8fd8" stroke-width="1"><path d="M60 140 H440 M60 120 H440 M60 100 H440 M60 80 H440"/></g>`
+  }[kind];
+  return `<svg class="ph" viewBox="0 0 500 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g-${kind}" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="rgba(120,160,255,.16)" stroke-width="1"/></pattern></defs><rect width="500" height="200" fill="#07122a"/><rect width="500" height="200" fill="url(#g-${kind})"/>${art}<text x="250" y="188" text-anchor="middle" fill="#8fa8d8" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.5">${label}</text></svg>`;
+};
+
+/* To add images to the Rocket and ISRO projects, drop files in assets/projects/ and
+   set image: 'assets/projects/your-file.jpg' (and optionally gallery: [...]). */
+const projects = [
+  {
+    id:'rocket', cat:['propulsion','avionics'], badge:'ROCKET',
+    title:'Model Rocket Design with Autonomous Recovery System',
+    date:'January 2026',
+    short:'Aerodynamic design, propulsion integration and launch of a model rocket with an Arduino-based parachute recovery system.',
+    tags:['Arduino','Apogee Detection','Stability Analysis','Propulsion Integration','Team Lead'],
+    bullets:[
+      'Engineered and validated the aerodynamic design of a rocket, maintaining a 1–2 caliber stability margin to ensure stable flight dynamics.',
+      'Directed a cross-functional team of 6 members through end-to-end mission planning, propulsion integration and launch.',
+      'Developed an Arduino-based avionics recovery system using precise apogee detection for reliable parachute deployment.'
+    ],
+    image:'assets/projects/model-rocket.jpg', fit:'contain', ph:'rocket', phLabel:'MODEL ROCKET // STABILITY 1-2 CAL'
+  },
+  {
+    id:'orbit', cat:['mission','simulation'], badge:'MISSION ANALYSIS',
+    title:'Finite Thrust Orbit Raising Analysis',
+    date:'March 2026',
+    short:'Parametric GMAT study of finite-thrust orbit raising for a LEO spacecraft, with trajectory visualization in STK.',
+    tags:['GMAT','STK','Orbital Mechanics','Delta-V','Parametric Study'],
+    bullets:[
+      'Simulated finite-thrust orbit raising of a LEO spacecraft in GMAT across burn durations of 120 s, 600 s and 1200 s.',
+      'Ran a parametric study of burn duration against orbital performance, examining the relation between delta-V and orbit-raising efficiency.',
+      'Visualized spacecraft trajectory and mission behavior in STK, including orbit evolution and ground-track analysis.'
+    ],
+    image:'assets/projects/orbit-raising-gmat.jpg',
+    gallery:[['assets/projects/orbit-raising-gmat.jpg','GMAT orbit view of the spacecraft']]
+  },
+  {
+    id:'nozzle', cat:['propulsion','simulation'], badge:'DRDL INTERNSHIP',
+    title:'Solid Rocket Motor Nozzle: Design & Analysis',
+    date:'June – July 2026',
+    short:'Contour optimization of a solid rocket motor nozzle with structural, thermal and CFD analysis, compared against a conical baseline.',
+    tags:['PTC Creo','ANSYS Mechanical','ANSYS Fluent','k-ω','G.V. Rao Method','Thermal FEA'],
+    bullets:[
+      'Researched and identified an optimized contour parameter, improving thrust efficiency by about 2% over the standard conical nozzle baseline.',
+      'Modeled baseline and optimized geometries in PTC Creo; performed structural and transient thermal FEA in ANSYS.',
+      'Ran CFD in ANSYS Fluent (k-ω) comparing baseline and optimized contours, checking designs for errors.',
+      'Studied the effect of area ratio on rocket performance. Nozzle contour designed using the G.V. Rao method.'
+    ],
+    image: 'assets/projects/nozzle-mach-cfd.jpg',
+    gallery:[
+      ['assets/projects/nozzle-mach-cfd.jpg','CFD: Mach number contour, peak about 3.07'],
+      ['assets/projects/nozzle-thermal.jpg','Transient thermal: temperature distribution at 12 s'],
+      ['assets/projects/nozzle-stress-casing.jpg','Structural: von Mises stress on the nozzle casing'],
+      ['assets/projects/nozzle-deformation.jpg','Structural: vertical displacement (UY) of the assembly']
+    ],
+    restricted:true, ph:'nozzle', phLabel:'NOZZLE CONTOUR // BELL PROFILE'
+  },
+  {
+    id:'isro', cat:['vision'], badge:'ISRO PROBLEM',
+    title:'Single View Aerial Height Estimation & 3D Surface Modelling',
+    date:'September 2026',
+    short:'Monocular depth pipeline that turns a single aerial image into a metric heightmap and a textured 3D surface mesh.',
+    tags:['Python','Depth Anything','MiDaS','RANSAC','Three.js','WebGL'],
+    bullets:[
+      'Engineered an end-to-end monocular depth pipeline using Depth Anything / MiDaS.',
+      'Formulated scale-and-shift alignment using RANSAC linear regression against reference elevation data and Digital Surface Models.',
+      'Converted estimated 2D heightmaps into textured 3D surface meshes via displacement mapping in WebGL / Three.js.'
+    ],
+    image:null, ph:'vision', phLabel:'HEIGHTMAP // 3D MESH'
+  }
+];
+
+const grid = document.getElementById('projects-grid');
+const showImg = p => p.image && (!p.restricted || SHOW_DRDL_RENDERS);
+
+grid.innerHTML = projects.map(p => `
+  <button class="card proj reveal" data-id="${p.id}" data-cat="${p.cat.join(' ')}" aria-label="Open ${p.title}">
+    <div class="thumb">
+      ${showImg(p) ? `<img src="${p.image}" alt="${p.title}" loading="lazy" ${p.fit?'style="object-fit:'+p.fit+'"':''}>` : placeholder(p.phLabel||'', p.ph||'rocket')}
+      <span class="badge">${p.badge}</span>
+      <span class="open" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="proj-body">
+      <h3>${p.title}</h3>
+      <p>${p.short}</p>
+      <div class="tags">${p.tags.slice(0,4).map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+      <span class="more">VIEW DETAILS →</span>
+    </div>
+  </button>`).join('');
+
+/* modal helpers */
+const pm = document.getElementById('pm');
+const lb = document.getElementById('lightbox');
+const openDlg = d => { d.showModal(); document.body.style.overflow='hidden'; };
+const closeDlg = d => { d.close(); };
+[pm,lb].forEach(d => d.addEventListener('close',()=>{ if(!pm.open && !lb.open) document.body.style.overflow=''; }));
+document.getElementById('pm-x').onclick = () => closeDlg(pm);
+document.getElementById('lb-x').onclick = () => closeDlg(lb);
+document.getElementById('pm-shell').addEventListener('click',e=>{ if(e.target.id==='pm-shell') closeDlg(pm); });
+document.getElementById('lb-shell').addEventListener('click',e=>{ if(e.target.id==='lb-shell') closeDlg(lb); });
+
+function zoom(src, alt){ document.getElementById('lb-img').src=src; document.getElementById('lb-img').alt=alt||''; openDlg(lb); }
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('.proj'); if(!btn) return;
+  const p = projects.find(x=>x.id===btn.dataset.id);
+  const hero = document.getElementById('pm-hero');
+  hero.innerHTML = showImg(p) ? `<img src="${p.image}" alt="${p.title}">` : placeholder(p.phLabel||'', p.ph||'rocket');
+  const gal = (p.gallery && (!p.restricted || SHOW_DRDL_RENDERS)) && p.gallery.length > 1
+    ? `<div class="gallery">${p.gallery.map(g=>`<figure data-src="${g[0]}" data-alt="${g[1]}"><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('')}</div>` : '';
+  document.getElementById('pm-body').innerHTML = `
+    <span class="date">${p.date}</span>
+    <h3>${p.title}</h3>
+    <ul>${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+    <div class="tags">${p.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>${gal}`;
+  document.getElementById('pm').querySelector('.modal').scrollTop = 0;
+  openDlg(pm);
+});
+document.getElementById('pm-body').addEventListener('click', e => {
+  const f = e.target.closest('figure'); if(f) zoom(f.dataset.src, f.dataset.alt);
+});
+document.getElementById('pm-hero').addEventListener('click', e => {
+  const i = e.target.closest('img'); if(i) zoom(i.src, i.alt);
+});
+
+/* certificates */
+document.querySelectorAll('.cert').forEach(c => c.addEventListener('click',()=>zoom(c.dataset.img,c.dataset.alt)));
+
+/* filters */
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.proj').forEach(c => c.classList.toggle('hide', f!=='all' && !c.dataset.cat.split(' ').includes(f)));
+});
+
+/* nav */
+const nav = document.getElementById('nav'), burger = document.getElementById('burger'), links = document.getElementById('links');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+burger.onclick = () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded',o); };
+links.addEventListener('click',e=>{ if(e.target.tagName==='A'){ links.classList.remove('open'); burger.setAttribute('aria-expanded',false);} });
+
+/* active link on scroll */
+const secs = [...document.querySelectorAll('main section[id]')];
+const io2 = new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting) links.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io2.observe(s));
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* contact form: opens the visitor's email app addressed to you */
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = `${d.get('message')}\n\n${d.get('name')} (${d.get('email')})`;
+  location.href = `mailto:thakur.gautam1530@gmail.com?subject=${encodeURIComponent('Portfolio enquiry from '+d.get('name'))}&body=${encodeURIComponent(body)}`;
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
